@@ -1,0 +1,43 @@
+{
+  "name": "graveyard-keeper-mini",
+  "version": "1.0.0",
+  "description": "守墓人 · 安息之夜 — pixel cemetery mini-game",
+  "main": "main.js",
+  "author": "ZenoSaturns",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "pack:win": "electron-builder --win portable --x64 --publish never"
+  },
+  "build": {
+    "appId": "com.mysite.graveyardkeeper.mini",
+    "productName": "GraveyardKeeperMini",
+    "copyright": "Copyright © 2026",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "main.js",
+      "www/**/*"
+    ],
+    "asar": true,
+    "win": {
+      "signAndEditExecutable": false,
+      "target": [
+        {
+          "target": "portable",
+          "arch": ["x64"]
+        }
+      ],
+      "artifactName": "GraveyardKeeperMini-${version}-win-x64.${ext}"
+    },
+    "portable": {
+      "artifactName": "GraveyardKeeperMini-${version}-win-x64.exe"
+    },
+    "compression": "maximum"
+  },
+  "devDependencies": {
+    "electron": "^33.2.1",
+    "electron-builder": "^25.1.8"
+  }
+}
