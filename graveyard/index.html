@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>守墓人 · 安息之夜</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Noto+Sans+SC:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="frame">
+      <header class="topbar">
+        <a class="back" href="../index.html">← 返回主页</a>
+        <h1 class="title">守墓人 · 安息之夜</h1>
+        <p class="tagline">一晚的差事：挖坟、采药、安葬</p>
+      </header>
+
+      <div class="stage-wrap">
+        <canvas id="game" width="768" height="512" aria-label="墓地小游戏画布"></canvas>
+
+        <aside class="hud" id="hud">
+          <div class="hud-block">
+            <h2>目标</h2>
+            <ol id="objectives" class="objectives"></ol>
+          </div>
+          <div class="hud-block">
+            <h2>背包</h2>
+            <ul id="inventory" class="inventory"></ul>
+          </div>
+          <div class="hud-block hint">
+            <h2>操作</h2>
+            <p>WASD / 方向键 移动</p>
+            <p>E / 空格 互动</p>
+            <p>走近墓碑、药草、工作台或空坟坑后按互动</p>
+          </div>
+        </aside>
+      </div>
+
+      <p class="footer-note">灵感来自 <em>Graveyard Keeper</em> 的守墓氛围 · 像素迷你局</p>
+    </div>
+
+    <div id="overlay" class="overlay" hidden>
+      <div class="panel" id="panel"></div>
+    </div>
+
+    <script src="game.js"></script>
+  </body>
+</html>
