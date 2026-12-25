@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>流放之路2 高价装备检查</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <header>
+      <p class="eyebrow">国际服 · 价格单位：神圣石</p>
+      <h1>高价装备检查</h1>
+      <p class="lead">查看当前高价暗金和值得留意的词缀。低价挂单只在你点击后检查。词缀提醒只在你粘贴复制的物品之后出现。</p>
+      <div class="toolbar">
+        <label>
+          赛季
+          <select id="league"></select>
+        </label>
+        <p id="rates" class="rates">正在读取汇率…</p>
+      </div>
+      <p id="status" class="status" role="status"></p>
+    </header>
+
+    <main>
+      <section>
+        <div class="section-head">
+          <h2>高价暗金</h2>
+          <p>参考价不低于 1 神圣石。均价来自 poe.ninja，并附上 poe2scout 对照价。</p>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>暗金</th>
+                <th>基底</th>
+                <th>神圣石</th>
+                <th>poe2scout</th>
+                <th>挂单</th>
+              </tr>
+            </thead>
+            <tbody id="unique-rows">
+              <tr><td colspan="5">正在加载…</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section>
+        <div class="section-head">
+          <h2>高价值词缀</h2>
+          <p>达到门槛才会在粘贴时提醒。这不是完整估价。</p>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>部位</th>
+                <th>词缀</th>
+                <th>提醒门槛</th>
+                <th>交易编号</th>
+              </tr>
+            </thead>
+            <tbody id="affix-rows">
+              <tr><td colspan="4">正在加载…</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section>
+        <div class="section-head">
+          <h2>低价挂单</h2>
+          <p>每次只抽查少量高价暗金和两条黄装模板。不会在后台持续扫市场。</p>
+        </div>
+        <button id="bargain-btn" type="button">检查偏低挂单</button>
+        <div id="bargain-result" class="panel">尚未检查。</div>
+      </section>
+
+      <section>
+        <div class="section-head">
+          <h2>粘贴物品</h2>
+          <p>在游戏里悬停物品，按 Ctrl+C 或 Ctrl+Alt+C，然后粘贴到这里。</p>
+        </div>
+        <textarea id="paste" rows="12" placeholder="把复制的物品文本粘贴到这里"></textarea>
+        <button id="parse-btn" type="button">检查这件物品</button>
+        <div id="alert-box" class="panel" hidden></div>
+      </section>
+    </main>
+
+    <footer>
+      <p>This product isn't affiliated with or endorsed by Grinding Gear Games in any way.</p>
+      <p>本工具与 Grinding Gear Games 无关，也未获得其认可。价格是挂单参考，不是成交保证。</p>
+    </footer>
+    <script src="./app.js"></script>
+  </body>
+</html>
