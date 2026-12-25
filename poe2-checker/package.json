@@ -1,0 +1,14 @@
+{
+  "name": "poe2-checker",
+  "version": "0.1.0",
+  "private": true,
+  "description": "International Path of Exile 2 high-value gear checker. Prices in Divine Orbs.",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test test/*.test.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
