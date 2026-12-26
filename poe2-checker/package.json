@@ -4,11 +4,38 @@
   "private": true,
   "description": "International Path of Exile 2 high-value gear checker. Prices in Divine Orbs.",
   "type": "module",
+  "main": "desktop/main.cjs",
   "scripts": {
     "start": "node server.js",
+    "desktop": "electron .",
+    "pack:linux": "electron-builder --linux dir --x64",
     "test": "node --test test/*.test.js"
   },
   "engines": {
     "node": ">=18"
+  },
+  "build": {
+    "appId": "local.poe2.checker",
+    "productName": "PoE2 Checker",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "desktop/**/*",
+      "lib/**/*",
+      "public/**/*",
+      "server.js",
+      "package.json"
+    ],
+    "linux": {
+      "target": [
+        "dir"
+      ],
+      "category": "Utility"
+    }
+  },
+  "devDependencies": {
+    "electron": "^33.2.1",
+    "electron-builder": "^25.1.8"
   }
 }
