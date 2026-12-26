@@ -19,6 +19,15 @@
         <p id="rates" class="rates">正在读取汇率…</p>
       </div>
       <p id="status" class="status" role="status"></p>
+      <section id="desktop-tools" class="desktop-tools" hidden>
+        <p>桌面版：先在游戏里复制物品，再按 <kbd>Ctrl+Shift+E</kbd>，或点下面的按钮读取剪贴板。默认不会持续监视剪贴板。</p>
+        <button id="clipboard-btn" type="button">检查剪贴板</button>
+        <label class="watch-label">
+          <input id="watch-clipboard" type="checkbox" />
+          持续检查剪贴板（默认关闭）
+        </label>
+        <p id="desktop-status" class="status"></p>
+      </section>
     </header>
 
     <main>

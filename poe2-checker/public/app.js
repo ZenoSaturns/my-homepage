@@ -167,3 +167,32 @@ pasteEl.addEventListener("paste", () => {
 });
 
 loadMeta().catch((error) => setStatus(error.message));
+
+const desktopTools = document.getElementById("desktop-tools");
+const clipboardBtn = document.getElementById("clipboard-btn");
+const watchClipboard = document.getElementById("watch-clipboard");
+const desktopStatus = document.getElementById("desktop-status");
+
+async function checkClipboardText(text) {
+  pasteEl.value = text || "";
+  await checkPaste();
+  alertBox.scrollIntoView({ behavior: "smooth", block: "center" });
+}
+
+if (window.poe2Desktop) {
+  desktopTools.hidden = false;
+  desktopStatus.textContent = "热键 Ctrl+Shift+E 已就绪。持续监视默认关闭。";
+  clipboardBtn.addEventListener("click", async () => {
+    const text = await window.poe2Desktop.readClipboard();
+    await checkClipboardText(text);
+  });
+  watchClipboard.addEventListener("change", async () => {
+    await window.poe2Desktop.setClipboardWatch(watchClipboard.checked);
+    desktopStatus.textContent = watchClipboard.checked
+      ? "已打开持续检查。只有剪贴板内容变化时才会检查。"
+      : "持续检查已关闭。只有热键或按钮会读取剪贴板。";
+  });
+  window.poe2Desktop.onClipboardItem((text) => {
+    checkClipboardText(text).catch((error) => setStatus(error.message));
+  });
+}

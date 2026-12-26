@@ -111,3 +111,27 @@ textarea {
 a { color: var(--gold); }
 
 footer { padding: 12px 0 36px; }
+
+.desktop-tools {
+  margin-top: 16px;
+  padding: 14px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+
+.desktop-tools button { margin-right: 12px; }
+
+.watch-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--text);
+}
+
+kbd {
+  padding: 1px 6px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  color: var(--gold);
+}

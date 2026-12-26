@@ -130,16 +130,32 @@ const server = http.createServer(async (req, res) => {
   }
 });
 
-server.listen(port, "127.0.0.1", async () => {
-  console.log(`poe2-checker listening on http://127.0.0.1:${port}`);
-  try {
-    await loadLeagues();
-    const league = publicLeagues().defaultLeague;
-    if (league) {
-      await Promise.all([getPrices(league), getRates(league)]);
-      console.log(`cached prices for ${league}`);
-    }
-  } catch (error) {
-    console.error("initial cache failed", error);
-  }
-});
+export function startServer(listenPort = port) {
+  return new Promise((resolve, reject) => {
+    server.once("error", reject);
+    server.listen(listenPort, "127.0.0.1", async () => {
+      const address = server.address();
+      const actualPort = typeof address === "object" && address ? address.port : listenPort;
+      console.log(`poe2-checker listening on http://127.0.0.1:${actualPort}`);
+      try {
+        await loadLeagues();
+        const league = publicLeagues().defaultLeague;
+        if (league) {
+          await Promise.all([getPrices(league), getRates(league)]);
+          console.log(`cached prices for ${league}`);
+        }
+      } catch (error) {
+        console.error("initial cache failed", error);
+      }
+      resolve({ server, port: actualPort });
+    });
+  });
+}
+
+const launchedDirectly = process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);
+if (launchedDirectly) {
+  startServer().catch((error) => {
+    console.error(error);
+    process.exit(1);
+  });
+}
